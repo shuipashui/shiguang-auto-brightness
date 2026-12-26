@@ -1,0 +1,47 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="拾光 1.3  ·  自动亮度" Width="548" Height="814" MinWidth="510" MinHeight="430" WindowStartupLocation="CenterScreen" Background="#F3F6F6" FontFamily="Microsoft YaHei UI" FontSize="13" Foreground="#172F33">
+<Window.Resources>
+<Style TargetType="Button">
+<Setter Property="Cursor" Value="Hand"/><Setter Property="Background" Value="#E6EFEE"/><Setter Property="Foreground" Value="#165D59"/><Setter Property="Padding" Value="13,8"/><Setter Property="Margin" Value="0,0,8,0"/>
+<Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border Name="Box" Background="{TemplateBinding Background}" CornerRadius="7" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="Opacity" Value=".78"/></Trigger><Trigger Property="IsPressed" Value="True"><Setter TargetName="Box" Property="Opacity" Value=".6"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="Box" Property="Opacity" Value=".45"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+<Style TargetType="CheckBox"><Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="Margin" Value="0,5,16,5"/></Style>
+<Style TargetType="RadioButton"><Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="Margin" Value="0,5,22,5"/></Style>
+<Style TargetType="ComboBox"><Setter Property="Padding" Value="7,4"/></Style>
+<Style x:Key="Card" TargetType="Border"><Setter Property="Background" Value="White"/><Setter Property="CornerRadius" Value="12"/><Setter Property="Padding" Value="18,14"/><Setter Property="Margin" Value="0,0,0,12"/></Style>
+<Style x:Key="Title" TargetType="TextBlock"><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="15"/><Setter Property="Margin" Value="0,0,0,7"/></Style>
+<Style x:Key="Hint" TargetType="TextBlock"><Setter Property="Foreground" Value="#546B70"/><Setter Property="FontSize" Value="12"/><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="LineHeight" Value="19"/></Style>
+<Style TargetType="Slider"><Setter Property="IsSnapToTickEnabled" Value="True"/><Setter Property="TickFrequency" Value="1"/><Setter Property="VerticalAlignment" Value="Center"/><Setter Property="Margin" Value="12,6"/></Style>
+</Window.Resources>
+<ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="20,17,20,12">
+<DockPanel Margin="2,0,2,14"><Button Name="Pause" DockPanel.Dock="Right" Margin="0" Content="暂停自动调节"/><TextBlock FontSize="22" FontWeight="Bold" VerticalAlignment="Center">拾光 <Run FontWeight="Normal" FontSize="13" Foreground="#4C6668">　内屏自动亮度</Run></TextBlock></DockPanel>
+<Border Style="{StaticResource Card}" Background="#113F42" TextElement.Foreground="White">
+<StackPanel>
+<Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+<StackPanel><TextBlock Foreground="#B4DCD4">内屏亮度</TextBlock><TextBlock FontSize="28" FontWeight="SemiBold" Name="Current" Text="—"/></StackPanel>
+<StackPanel Grid.Column="1"><TextBlock Foreground="#B4DCD4">最近测光 / 255</TextBlock><TextBlock FontSize="28" FontWeight="SemiBold" Name="Reading" Text="—"/></StackPanel>
+<StackPanel Grid.Column="2"><TextBlock Foreground="#B4DCD4">建议亮度</TextBlock><TextBlock FontSize="28" FontWeight="SemiBold" Name="Target" Text="—"/></StackPanel></Grid>
+<TextBlock Name="Status" Margin="0,7,0,0" TextWrapping="Wrap" Foreground="#C7ECE5" FontSize="12"/>
+<TextBlock Name="Next" Margin="0,4,0,12" Foreground="#C7ECE5" FontSize="12"/>
+<StackPanel Orientation="Horizontal"><Button Name="Apply" Background="#A0EBD0" Foreground="#123E39" Content="测光并调节"/><Button Name="Preview" Content="只测光"/><Button Name="Undo" Content="撤销调节" IsEnabled="False"/><Button Name="Learn" Content="记住当前亮度" IsEnabled="False" Margin="0" ToolTip="测光后 5 分钟内，手动调到舒适亮度，再点这里校准"/></StackPanel>
+</StackPanel></Border>
+<Border Style="{StaticResource Card}"><StackPanel>
+<TextBlock Style="{StaticResource Title}">何时测光</TextBlock>
+<StackPanel Orientation="Horizontal"><RadioButton GroupName="m" Name="Unlock" Content="仅解锁时"/><RadioButton GroupName="m" Name="Periodic" Content="定时采集"/><RadioButton GroupName="m" Name="Manual" Content="仅手动"/></StackPanel>
+<TextBlock Style="{StaticResource Hint}" Name="Explain" Margin="0,4,0,4"/>
+<StackPanel Orientation="Horizontal" Name="Timing" Margin="0,4,0,4"><TextBlock VerticalAlignment="Center" Text="采集间隔　"/><ComboBox Name="Interval" Width="108"/><CheckBox Name="OnUnlock" Content="解锁后也测一次" Margin="18,5,0,5"/></StackPanel>
+<StackPanel Orientation="Horizontal"><CheckBox Name="UseF2" Content="F2 测光并调节"/><TextBlock Name="KeyInfo" Style="{StaticResource Hint}" VerticalAlignment="Center"/></StackPanel><WrapPanel><CheckBox Name="Startup" Content="登录后在托盘启动"/><CheckBox Name="Battery" Content="电池供电时暂停定时采集"/></WrapPanel>
+</StackPanel></Border>
+<Border Style="{StaticResource Card}"><StackPanel>
+<DockPanel><Button DockPanel.Dock="Right" Name="Reset" Content="恢复默认曲线" Padding="9,4" Margin="0" FontSize="12"/><TextBlock Style="{StaticResource Title}">亮度偏好</TextBlock></DockPanel>
+<Grid Margin="0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="70"/><ColumnDefinition/><ColumnDefinition Width="48"/></Grid.ColumnDefinitions><Grid.RowDefinitions><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+<TextBlock VerticalAlignment="Center">最低亮度</TextBlock><Slider Name="Low" Minimum="1" Maximum="95" Grid.Column="1"/><TextBlock Name="Lo" Grid.Column="2" TextAlignment="Right" VerticalAlignment="Center"/>
+<TextBlock Grid.Row="1" VerticalAlignment="Center">最高亮度</TextBlock><Slider Name="High" Minimum="6" Maximum="100" Grid.Row="1" Grid.Column="1"/><TextBlock Name="Hi" Grid.Row="1" Grid.Column="2" TextAlignment="Right" VerticalAlignment="Center"/>
+<TextBlock Grid.Row="2" VerticalAlignment="Center">亮度补偿</TextBlock><Slider Name="Offset" Minimum="-40" Maximum="40" Grid.Row="2" Grid.Column="1"/><TextBlock Name="Off" Grid.Row="2" Grid.Column="2" TextAlignment="Right" VerticalAlignment="Center"/>
+</Grid>
+<TextBlock Name="Cal" Style="{StaticResource Hint}"/>
+</StackPanel></Border>
+<Border Style="{StaticResource Card}"><StackPanel>
+<DockPanel><TextBlock Style="{StaticResource Title}" VerticalAlignment="Center" Margin="0,0,20,0">摄像头</TextBlock><ComboBox Name="Device"/></DockPanel>
+<TextBlock Style="{StaticResource Hint}" Margin="0,8,0,0">仅在测光时短暂开启，指示灯可能亮起。图像只在本机内存中处理，不保存、不上传。关闭窗口后留在托盘运行，右键图标可退出。</TextBlock>
+</StackPanel></Border>
+<TextBlock Name="SaveInfo" Style="{StaticResource Hint}" HorizontalAlignment="Center" Text="更改自动保存"/>
+</StackPanel></ScrollViewer></Window>
