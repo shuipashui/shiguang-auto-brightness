@@ -1,0 +1,13 @@
+*.exe
+*.pdb
+*.backup
+*.tmp
+*.user
+*.zip
+.vs/
+bin/
+obj/
+settings.xml
+layout.png
+Thumbs.db
+Desktop.ini
